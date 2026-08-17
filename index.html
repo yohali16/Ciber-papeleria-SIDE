@@ -882,6 +882,8 @@ function startFirestoreSync(){
   const docRef=_db.doc(FS_DOC);
   _unsubscribe=docRef.onSnapshot({includeMetadataChanges:false},snap=>{
     if(snap.exists){
+      // Eco de nuestra propia escritura: los datos locales ya son la fuente de verdad
+      if(snap.metadata&&snap.metadata.hasPendingWrites) return;
       const remote=snap.data();
       const d=unwrapPayload(remote);
       if(d&&validateData(d)){
@@ -890,7 +892,7 @@ function startFirestoreSync(){
         startFirestoreSync._rt=setTimeout(()=>{
           const validYears=Object.keys(data.years).filter(k=>/^[0-9]{4}$/.test(k)).sort();
           if(validYears.length){if(!data.years[cy]) cy=validYears[validYears.length-1];}
-          ensureMonth();render();
+          ensureMonth();safeRender();
           updateSaveIndicator('☁️ Sincronizado');
         },400);
       }
@@ -1044,6 +1046,21 @@ function swMonth(m){cm=m;ensureMonth();render();}
 
 /* ════ RENDER ════ */
 function render(){renderYears();renderMonths();renderSummary();renderIngresos();renderGastos();renderInversion();renderRecargas();}
+
+/* Un render reconstruye las tablas y destruye el input enfocado.
+   Mientras haya una celda en edición se aplaza hasta que se salga de ella. */
+let _pendingRender=false;
+function isEditing(){
+  const el=document.activeElement;
+  return !!(el&&el.classList&&el.classList.contains('ci'));
+}
+function safeRender(){
+  if(isEditing()){_pendingRender=true;return;}
+  _pendingRender=false;render();
+}
+function flushPendingRender(){
+  if(_pendingRender&&!isEditing()){_pendingRender=false;render();}
+}
 
 function renderYears(){
   const c=document.getElementById('yearTabs');c.innerHTML='';
@@ -1514,6 +1531,9 @@ document.querySelectorAll('.modal-ov').forEach(ov=>{
   ov.addEventListener('click',e=>{if(e.target===ov)ov.classList.remove('open');});
 });
 document.getElementById('inYear').addEventListener('keydown',e=>{if(e.key==='Enter')confirmYear();});
+
+// Al salir de una celda, espera un tick: si el foco pasó a otra celda, el render sigue aplazado
+document.addEventListener('focusout',function(){setTimeout(flushPendingRender,0);});
 
 function showToast(msg,icon='✅'){
   document.getElementById('tMsg').textContent=msg;
