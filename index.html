@@ -97,6 +97,8 @@ header{background:linear-gradient(135deg,#C9B8FF 0%,#FFB3C6 55%,#B5EAD7 100%);
 /* ── MAIN ── */
 .page-content{display:none;}
 .page-content.active{display:grid;gap:22px;}
+/* Que las tablas anchas se deslicen dentro de su tarjeta y no ensanchen la página (celular) */
+.main-wrap>*,.page-content>*{min-width:0;}
 
 /* ── SUMMARY CARDS ── */
 .sum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px;}
@@ -128,23 +130,24 @@ thead th{padding:12px 14px;font-weight:700;font-size:.72rem;text-transform:upper
 thead th:first-child{border-radius:10px 0 0 0;text-align:left;}
 thead th:last-child{border-radius:0 10px 0 0;}
 tbody tr{transition:background .12s;}
-tbody tr:hover:not(.week-label-row):not(.week-row){background:#F9F5FF;}
+tbody tr:hover:not(.week-row){background:#F9F5FF;}
 tbody tr.editing{background:#FFFDE7 !important;box-shadow:inset 0 0 0 2px var(--amarillo);}
 tbody td{padding:9px 12px;border-bottom:1px solid var(--border);text-align:center;vertical-align:middle;}
 tbody td:first-child{text-align:left;}
 
-.week-label-row td{background:linear-gradient(90deg,var(--cielo-l),transparent);
-  font-weight:800;font-size:.75rem;color:var(--text-soft);text-transform:uppercase;
-  letter-spacing:.6px;padding:8px 14px;border-top:2px solid var(--cielo);border-bottom:none;}
-.week-col-header th{background:linear-gradient(90deg,var(--lila-l),#f8f5ff);
-  padding:8px 14px;font-weight:700;font-size:.7rem;text-transform:uppercase;
-  letter-spacing:.5px;color:var(--text-soft);border-bottom:2px solid var(--lila);
-  text-align:center;white-space:nowrap;}
-.week-col-header th:first-child{text-align:left;}
+/* Barra de cada semana: al tocarla se abren o cierran sus días */
+.week-row{cursor:pointer;-webkit-user-select:none;user-select:none;}
 .week-row td{background:linear-gradient(90deg,var(--lila-l),var(--menta-l));
-  font-family:'Nunito',sans-serif;font-weight:900;font-size:.88rem;
+  font-family:'Nunito',sans-serif;font-weight:900;font-size:.88rem;padding:13px 12px;
   border-top:2px solid var(--lila);border-bottom:2px solid var(--border);color:var(--text);}
-.week-row td:first-child{text-align:left;padding-left:14px;}
+.week-row td:first-child{text-align:left;padding-left:14px;white-space:nowrap;}
+.wk-flecha{display:inline-block;width:20px;color:#7C5CFC;}
+.wk-rango{color:var(--text-soft);font-weight:700;font-size:.78rem;margin-left:8px;}
+tbody tr.oculta{display:none;}
+tbody tr.hoy td{background:#FFFBEA;}
+tbody tr.hoy td:first-child{box-shadow:inset 4px 0 0 #7C5CFC;}
+.pill-hoy{display:inline-block;margin-left:8px;background:#7C5CFC;color:#fff;border-radius:10px;
+  padding:2px 9px;font-size:.68rem;font-weight:800;vertical-align:middle;}
 .grand-row td{background:linear-gradient(90deg,var(--rosa-l),var(--lila-l));
   font-family:'Nunito',sans-serif;font-weight:900;font-size:.92rem;
   border-top:3px solid var(--rosa);color:var(--text);}
@@ -165,7 +168,6 @@ tbody td:first-child{text-align:left;}
 .ci:focus{outline:none;border-color:#7C5CFC;background:#FFFDE7;
   box-shadow:0 0 0 4px rgba(124,92,252,.18);transform:scale(1.02);}
 .ci:hover:not(:focus){border-color:var(--lila);}
-.ci-note{text-align:left;min-width:120px;}
 .ci-readonly{background:#f0f0f8;color:var(--text-soft);cursor:not-allowed;}
 
 /* Input helper label that appears on focus */
@@ -192,29 +194,6 @@ tbody td:first-child{text-align:left;}
   border-radius:12px;padding:14px 22px;border:2px solid var(--cielo);}
 .inv-total-badge .inv-total-label{font-size:.75rem;font-weight:700;color:var(--text-soft);text-transform:uppercase;letter-spacing:.5px;}
 .inv-total-badge .inv-total-val{font-family:'Nunito',sans-serif;font-weight:900;font-size:1.6rem;color:#1A4A7A;}
-
-/* ── RECARGAS ── */
-.rec-info-card{background:linear-gradient(135deg,var(--lila-l),var(--cielo-l));border-radius:var(--r);
-  padding:20px 24px;border:2px solid var(--lila);display:flex;gap:18px;flex-wrap:wrap;align-items:center;}
-.rec-stat{text-align:center;flex:1;min-width:120px;}
-.rec-stat-label{font-size:.7rem;font-weight:700;color:var(--text-soft);text-transform:uppercase;letter-spacing:.5px;}
-.rec-stat-val{font-family:'Nunito',sans-serif;font-weight:900;font-size:1.4rem;margin-top:4px;}
-.rec-stat-val.azul{color:#1A4A7A;}.rec-stat-val.verde{color:#1E6048;}.rec-stat-val.rojo{color:#B22222;}
-.rec-divider{width:1px;background:var(--border);align-self:stretch;min-height:40px;}
-
-/* ── REC MONTH TABS ── */
-.rec-month-bar{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:18px;}
-.rec-month-tab{padding:7px 14px;border-radius:20px;border:2px solid var(--border);background:#fff;
-  color:var(--text-soft);font-weight:600;font-size:.78rem;cursor:pointer;transition:all .18s;
-  font-family:'Nunito',sans-serif;min-height:38px;touch-action:manipulation;}
-.rec-month-tab:hover{border-color:var(--lila);color:var(--text);}
-.rec-month-tab.active{background:linear-gradient(135deg,var(--lila),var(--cielo));color:#fff;border-color:transparent;font-weight:800;}
-.saldo-global-card{background:linear-gradient(135deg,#3D3060,#6A3E9A);border-radius:var(--r);
-  padding:22px 28px;color:#fff;display:flex;align-items:center;gap:24px;flex-wrap:wrap;box-shadow:0 8px 30px rgba(80,40,140,.3);}
-.saldo-global-main{flex:1;}
-.saldo-global-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;opacity:.75;margin-bottom:6px;}
-.saldo-global-val{font-family:'Nunito',sans-serif;font-weight:900;font-size:2.4rem;letter-spacing:-1px;}
-.saldo-global-sub{font-size:.75rem;opacity:.65;margin-top:4px;}
 
 /* ── GASTO LIST ── */
 .gcat{display:inline-flex;align-items:center;gap:3px;background:var(--rosa-l);color:#7A3050;
@@ -247,10 +226,10 @@ tbody td:first-child{text-align:left;}
   max-width:90%;text-align:center;}
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
 
-.share-box{background:var(--lila-l);border-radius:var(--r-sm);padding:12px 15px;font-size:.72rem;
-  word-break:break-all;color:var(--text-soft);margin-top:12px;cursor:pointer;
-  border:2px dashed var(--lila);transition:all .18s;max-height:100px;overflow-y:auto;}
-.share-box:hover{background:#fff;}
+.pie{text-align:center;padding:26px 16px 34px;}
+.pie-link{background:none;border:none;cursor:pointer;color:var(--text-soft);font-family:'Poppins',sans-serif;
+  font-size:.78rem;text-decoration:underline;padding:8px;}
+.pie-link:hover{color:var(--text);}
 
 .empty-state{text-align:center;padding:40px 20px;color:var(--text-soft);font-size:.92rem;}
 .empty-state .emo{font-size:2.6rem;margin-bottom:10px;}
@@ -283,6 +262,7 @@ tbody td:first-child{text-align:left;}
   table{font-size:.82rem;}
   .ci{font-size:.88rem;padding:10px;}
   .scroll-hint{display:block;}
+  .wk-rango{display:block;margin:2px 0 0 20px;}
   .hdr-actions .btn{font-size:.75rem;padding:8px 14px;}
   .modal{padding:20px;}
 }
@@ -346,7 +326,7 @@ tbody td:first-child{text-align:left;}
       <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAAAAAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAwAD4DASIAAhEBAxEB/8QAGwAAAgMBAQEAAAAAAAAAAAAAAQIABQYEAwj/xAAvEAABAwMDAwQBAQkAAAAAAAABAgMRAAQhBRIxBkFRBxMUIjIVIyUzQmFlcZGj/8QAFwEBAQEBAAAAAAAAAAAAAAAAAAEDAv/EAB4RAQEAAQMFAAAAAAAAAAAAAAABEQIDISIyQVGh/9oADAMBAAIRAxEAPwD6myVDIKeDUScTuBSJnM0qylACjiSAI8miAAlQAnyKKIOVAqE9qhwIn7RzFCCSoEgCMRzTJkAAcDGaIiSTEwccxQ3DJknEx3onI57xxSykkkZXEicYoGBG4xE96iMEpiAKEqIBwk96ZMSYnFBRdW9VaP0jpzd9r12LS2cdDKFlta5WQSBCQfBqvHX2iAlSWtZk/wBnu8/8q0Wp2Fpqli/Y6lbtXVo+natl1AUhQ8EVhH/SyyU+pVtql8wwT9GkwoIHgE5j/NILpXXOjIYbuHEaqPc3JH7qujBTEyPbkcjnntXNdepPTllau3FyvUmWG0lxxbmlXKEoHdRJbgD+tcNj6dp0u3tF2nVXUKHrX2wh5x5LpJQl1P2SpJSqQ6ZkfypPau+86GGsLYR1RrmpazYtKC/gvJaat3VDILiW0J9wCJCVEpnkGqcqDqrrK91VGi3fQuq2vw1rQ/cqfQUofZJ+sKKSRJBEAbjuBGM0BqWu6zeP6erUrnT719harK3etV2u9SUwYURuVBIUYiPBnFTrWl27+vN3V8q7Rf2b7yTYOWbxS8ha/wA2nGs/wktpTBgBMGM16aHpWqsNKfb0BVteOB5tNw26oPrYK5S0N5UGSRtlZz9TAmtOvOJJJPfltJszRm23VfjY+m13fO2d/Zape/P+I4loXKiVFxQT+0AVAlIUDHeD4itog7kgp4rGdEWDv6c+w5Y/AaaeU0taGPY+TtPKU/ltBlKSoyQJ71sWp2DGw+K53O6sYgUTvCQRAwqMGgk7G071yQMk+aCihKkRzwnsKYJCZUMg5JPiuBDIalxSZGSYwKJOCU8xgmlSW3Enb90q/wBU0gQcgcRQCRmFQojANSfxBgpIyfFNBmFAKz44oJyk/WDxB4oojcQcAHsKiYCiNsR3qK4UORGY5pGhhIO8wOTRI//Z" alt="SIDE" style="height:44px;object-fit:contain;border-radius:6px;">
       <div>
         <div class="hdr-title">Ciber-Papelería SIDE</div>
-        <div class="hdr-sub">Control Diario · Ingresos · Recargas · Inversión</div>
+        <div class="hdr-sub">Control Diario · Ingresos · Inversión</div>
       </div>
     </div>
     <div id="saveStatus" style="font-size:.72rem;color:rgba(255,255,255,.8);margin-top:3px;display:flex;align-items:center;gap:5px;">
@@ -358,8 +338,6 @@ tbody td:first-child{text-align:left;}
       background:rgba(255,255,255,.2);padding:6px 14px;border-radius:20px;
       display:none;align-items:center;gap:5px;">👤 <span id="userEmail"></span></span>
     <button class="btn btn-white" onclick="exportJSON()">📥 Backup</button>
-    <button class="btn btn-white" onclick="openM('mdImport')">📤 Restaurar</button>
-    <button class="btn btn-white" onclick="shareURL()">🔗 Compartir</button>
     <button class="btn btn-danger" onclick="doLogout()" id="logoutBtn" style="display:none;">🚪 Salir</button>
   </div>
 </header>
@@ -377,7 +355,6 @@ tbody td:first-child{text-align:left;}
 <!-- PAGE TABS -->
 <div class="page-tabs" style="padding:18px 28px 0;">
   <button class="page-tab active" onclick="showPage('ingresos',this)">📊 Ingresos</button>
-  <button class="page-tab" onclick="showPage('recargas',this)">📱 Recargas</button>
   <button class="page-tab" onclick="showPage('inversion',this)">💰 Inversión</button>
 </div>
 
@@ -399,7 +376,7 @@ tbody td:first-child{text-align:left;}
       <div class="scroll-hint">👆 Desliza para ver más columnas →</div>
       <div class="tbl-wrap">
         <table>
-          <thead id="ingThead" style="display:none;">
+          <thead id="ingThead">
             <tr>
               <th>📅 Fecha</th>
               <th>📱 Venta Saldo</th>
@@ -507,91 +484,11 @@ tbody td:first-child{text-align:left;}
 
   </div>
 
-  <!-- ═══ RECARGAS ═══ -->
-  <div id="page-recargas" class="page-content">
+</div>
 
-    <div class="saldo-global-card">
-      <div class="saldo-global-main">
-        <div class="saldo-global-label">💳 Saldo disponible en cuenta</div>
-        <div class="saldo-global-val" id="recSaldoGlobal">$0.00</div>
-        <div class="saldo-global-sub">Total acumulado: recargas − ventas de todos los meses</div>
-      </div>
-    </div>
-
-    <div class="sec-card">
-      <div class="sec-hdr">
-        <div class="sec-title">➕ Registrar recarga a mi cuenta</div>
-      </div>
-      <div style="display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;">
-        <div style="display:flex;flex-direction:column;gap:5px;">
-          <label style="font-size:.7rem;font-weight:700;color:var(--text-soft);text-transform:uppercase;letter-spacing:.5px;">Fecha</label>
-          <input type="date" id="recFechaDeposito" style="padding:11px 14px;border:2px solid var(--border);border-radius:var(--r-sm);font-family:'Poppins',sans-serif;font-size:.88rem;color:var(--text);background:#fff;min-width:140px;min-height:44px;">
-        </div>
-        <div style="display:flex;flex-direction:column;gap:5px;">
-          <label style="font-size:.7rem;font-weight:700;color:var(--text-soft);text-transform:uppercase;letter-spacing:.5px;">Monto recargado ($)</label>
-          <input type="number" id="recMontoDeposito" placeholder="0.00" min="0" step="0.01" style="padding:11px 14px;border:2px solid var(--border);border-radius:var(--r-sm);font-family:'Poppins',sans-serif;font-size:.88rem;color:var(--text);background:#fff;min-width:150px;min-height:44px;">
-        </div>
-        <div style="display:flex;flex-direction:column;gap:5px;flex:1;min-width:140px;">
-          <label style="font-size:.7rem;font-weight:700;color:var(--text-soft);text-transform:uppercase;letter-spacing:.5px;">Nota (opcional)</label>
-          <input type="text" id="recNotaDeposito" placeholder="Ej. Oxxo, transferencia…" maxlength="300" style="padding:11px 14px;border:2px solid var(--border);border-radius:var(--r-sm);font-family:'Poppins',sans-serif;font-size:.88rem;color:var(--text);background:#fff;min-height:44px;">
-        </div>
-        <button class="btn btn-lila-solid" onclick="guardarDeposito()">✅ Agregar saldo</button>
-      </div>
-
-      <div style="margin-top:20px;">
-        <div style="font-size:.75rem;font-weight:700;color:var(--text-soft);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;">📋 Historial de recargas a cuenta</div>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th>📅 Fecha</th><th>Monto recargado</th><th>Nota</th><th style="width:160px;text-align:center;">Acciones</th></tr></thead>
-            <tbody id="tbodyDepositos"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <div class="sec-card">
-      <div class="sec-hdr">
-        <div class="sec-title">📱 Ventas diarias de recargas</div>
-      </div>
-      <div class="rec-month-bar" id="recMonthBar"></div>
-
-      <div id="recMesStats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px;">
-        <div class="sum-card c-cielo" style="padding:14px 16px;">
-          <div class="sum-icon" style="font-size:1.3rem;">📥</div>
-          <div class="sum-label">Recargado este mes</div>
-          <div class="sum-val" id="recMesRecargado">$0.00</div>
-        </div>
-        <div class="sum-card c-rosa" style="padding:14px 16px;">
-          <div class="sum-icon" style="font-size:1.3rem;">📤</div>
-          <div class="sum-label">Vendido este mes</div>
-          <div class="sum-val" id="recMesVendido">$0.00</div>
-        </div>
-        <div class="sum-card c-menta" style="padding:14px 16px;">
-          <div class="sum-icon" style="font-size:1.3rem;">💰</div>
-          <div class="sum-label">Saldo al final del mes</div>
-          <div class="sum-val" id="recMesSaldo">$0.00</div>
-        </div>
-      </div>
-
-      <div class="scroll-hint">👆 Desliza para ver más columnas →</div>
-      <div class="tbl-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>📅 Fecha</th>
-              <th>💳 Saldo Inicial del día</th>
-              <th>📤 Vendido en el día</th>
-              <th>📝 Nota</th>
-            </tr>
-          </thead>
-          <tbody id="tbodyRec"></tbody>
-          <tfoot><tr class="grand-row" id="recTotal"></tr></tfoot>
-        </table>
-      </div>
-    </div>
-
-  </div>
-
+<!-- Restaurar: discreto al final para no tocarlo por error -->
+<div class="pie">
+  <button class="pie-link" onclick="openM('mdImport')">📤 Restaurar datos desde un respaldo</button>
 </div>
 
 <!-- ══ MODALS ══ -->
@@ -637,42 +534,11 @@ tbody td:first-child{text-align:left;}
 <div class="modal-ov" id="mdImport">
   <div class="modal">
     <h3>📤 Restaurar datos desde archivo</h3>
-    <p>Selecciona el archivo JSON que descargaste antes para recuperar todos tus datos.</p>
+    <p>Selecciona el archivo de respaldo que descargaste antes.<br>⚠️ Todos los datos actuales se cambiarán por los del archivo.</p>
     <input type="file" id="fileJSON" accept=".json">
     <div class="modal-footer" style="margin-top:8px;">
       <button class="btn btn-danger" onclick="closeM('mdImport')">Cancelar</button>
       <button class="btn btn-menta" onclick="confirmImport()">✅ Restaurar</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-ov" id="mdShare">
-  <div class="modal">
-    <h3>🔗 Compartir datos</h3>
-    <p>Copia esta dirección y ábrela en otro dispositivo para ver tus datos ahí.</p>
-    <div class="share-box" id="shareBox" onclick="copyURL()">Generando…</div>
-    <p style="margin-top:8px;font-size:.72rem;">👆 Toca el recuadro para copiar</p>
-    <div class="modal-footer" style="margin-top:14px;">
-      <button class="btn btn-white" onclick="closeM('mdShare')">Cerrar</button>
-      <button class="btn btn-lila" onclick="copyURL()">📋 Copiar</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-ov" id="mdEditDep">
-  <div class="modal">
-    <h3>✏️ Editar recarga</h3>
-    <input type="hidden" id="edYr">
-    <input type="hidden" id="edLocalIdx">
-    <label>Fecha</label>
-    <input type="date" id="edFecha">
-    <label>Monto ($)</label>
-    <input type="number" id="edMonto" placeholder="0.00" min="0" step="0.01" inputmode="decimal">
-    <label>Nota (opcional)</label>
-    <input type="text" id="edNota" placeholder="Ej. Oxxo, transferencia…">
-    <div class="modal-footer">
-      <button class="btn btn-danger" onclick="closeM('mdEditDep')">Cancelar</button>
-      <button class="btn btn-lila-solid" onclick="confirmEditDeposito()">✅ Guardar</button>
     </div>
   </div>
 </div>
@@ -755,7 +621,6 @@ function initApp(){
   cm=new Date().getMonth();
   const today=new Date().toISOString().slice(0,10);
   const inv=document.getElementById('invFecha'); if(inv) inv.value=today;
-  const rec=document.getElementById('recFechaDeposito'); if(rec) rec.value=today;
   ensureMonth(); render();
   updateSaveIndicator('☁️ En línea');
 }
@@ -763,20 +628,18 @@ function initApp(){
 function ensureMonth(){
   if(!data.years[cy])data.years[cy]={months:{}};
   if(!data.years[cy].months[cm])
-    data.years[cy].months[cm]={days:{},gastos:[],inversiones:[],depositos:[],recDays:{}};
+    data.years[cy].months[cm]={days:{},gastos:[],inversiones:[]};
   const m=md();
   if(!m.inversiones)m.inversiones=[];
-  if(!m.recDays)m.recDays={};
 }
 
 function md(){return data.years[cy].months[cm];}
 function daysInMonth(y,m){return new Date(y,m+1,0).getDate();}
 function n(v){return safeNum(v);}
 function fmt(v){return '$'+(+v||0).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});}
-function pad(x){return String(x).padStart(2,'0');}
 
 /* ════ CUSTOM CONFIRM (friendlier than browser confirm) ════ */
-const ALLOWED_MODALS = new Set(['mdYear','mdGasto','mdImport','mdShare','mdEditDep','mdConfirm']);
+const ALLOWED_MODALS = new Set(['mdYear','mdGasto','mdImport','mdConfirm']);
 function openM(id){
   if(!ALLOWED_MODALS.has(id)) return;
   const el=document.getElementById(id);
@@ -797,7 +660,7 @@ function friendlyConfirm(title, msg, onYes){
 }
 
 /* ════ PAGE SWITCH ════ */
-const ALLOWED_PAGES = new Set(['ingresos','recargas','inversion']);
+const ALLOWED_PAGES = new Set(['ingresos','inversion']);
 function showPage(id,btn){
   if(!ALLOWED_PAGES.has(id)) return;
   document.querySelectorAll('.page-content').forEach(p=>p.classList.remove('active'));
@@ -976,22 +839,7 @@ function validateData(d){
   return yearKeys.every(k=>/^[0-9]{4}$/.test(k));
 }
 
-/* ════ URL / EXPORT / IMPORT ════ */
-function shareURL(){
-  try{
-    const enc=btoa(encodeURIComponent(JSON.stringify(data)));
-    const url=`${location.origin}${location.pathname}?d=${enc}`;
-    document.getElementById('shareBox').textContent=url;
-    document.getElementById('shareBox')._url=url;
-    openM('mdShare');
-  }catch(e){showToast('Error — mejor usa el backup JSON','⚠️');}
-}
-function copyURL(){
-  const url=document.getElementById('shareBox')._url;if(!url)return;
-  navigator.clipboard.writeText(url).then(()=>showToast('¡Copiado!','📋'))
-    .catch(()=>{const ta=document.createElement('textarea');ta.value=url;document.body.appendChild(ta);
-      ta.select();document.execCommand('copy');document.body.removeChild(ta);showToast('¡Copiado!','📋');});
-}
+/* ════ EXPORT / IMPORT ════ */
 function exportJSON(){
   try{
     const payload={v:VERSION,exportedAt:new Date().toISOString(),appName:'Ciber-Papelería SIDE',data};
@@ -1053,7 +901,7 @@ function delYear(y){
 function swMonth(m){cm=m;ensureMonth();render();}
 
 /* ════ RENDER ════ */
-function render(){renderYears();renderMonths();renderSummary();renderIngresos();renderGastos();renderInversion();renderRecargas();}
+function render(){renderYears();renderMonths();renderSummary();renderIngresos();renderGastos();renderInversion();}
 
 /* Un render reconstruye las tablas y destruye el input enfocado.
    Mientras haya una celda en edición se aplaza hasta que se salga de ella. */
@@ -1110,57 +958,66 @@ function renderSummary(){
     </div>`).join('');
 }
 
-/* ── Tabla de Ingresos: semanas de domingo a sábado ── */
+/* ── Tabla de Ingresos: semanas de domingo a sábado que se abren y se cierran ── */
+const DIAS_CORTOS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+// Semanas abiertas o cerradas a mano, por mes (solo en pantalla, no se guarda)
+const _semanasAbiertas={};
+
 function renderIngresos(){
   if(!/^[0-9]{4}$/.test(cy)) return;
-  const m=md();const days=daysInMonth(parseInt(cy),cm);
+  const m=md();const y=parseInt(cy);const days=daysInMonth(y,cm);
   const body=document.getElementById('tbodyIng');body.innerHTML='';
-  let grand={};ING_COLS.forEach(c=>grand[c.k]=0);
-  let wk={};ING_COLS.forEach(c=>wk[c.k]=0);
-  let weekNum=0;
-
-  const addWeekRow=()=>{
-    const tr=document.createElement('tr');tr.className='week-row';
-    let cells=`<td>📊 Semana ${weekNum}</td>`;
-    ING_COLS.forEach(c=>{cells+=`<td class="tv ${c.cls}">${fmt(wk[c.k])}</td>`;});
-    tr.innerHTML=cells;body.appendChild(tr);
-    ING_COLS.forEach(c=>wk[c.k]=0);
-  };
+  const hoy=new Date();
+  const diaHoy=(hoy.getFullYear()===y&&hoy.getMonth()===cm)?hoy.getDate():0;
+  const estado=_semanasAbiertas[cy+'-'+cm]||{};
+  const mesCorto=MONTHS[cm].slice(0,3).toLowerCase();
+  let weekNum=0,abierta=false;
 
   for(let d=1;d<=days;d++){
-    const dow=new Date(parseInt(cy),cm,d).getDay(); // 0 = domingo … 6 = sábado
+    const dow=new Date(y,cm,d).getDay(); // 0 = domingo … 6 = sábado
     if(d===1||dow===0){weekNum++;
       const lo=d,hi=Math.min(d+6-dow,days);
-      const rango=lo===hi?`Día ${lo}`:`Días ${lo} al ${hi}`;
-      const ltr=document.createElement('tr');ltr.className='week-label-row';
-      ltr.innerHTML=`<td colspan="${ING_COLS.length+1}">📅 Semana ${weekNum} · ${rango}</td>`;
-      body.appendChild(ltr);
-      const htr=document.createElement('tr');htr.className='week-col-header';
-      let hcells='<th>📅 Fecha</th>';
-      ING_COLS.forEach(c=>{hcells+=`<th>${c.icon} ${c.lbl}</th>`;});
-      htr.innerHTML=hcells;
-      body.appendChild(htr);
+      // Si no se ha tocado, solo la semana de hoy aparece abierta
+      abierta=(weekNum in estado)?estado[weekNum]:(diaHoy>=lo&&diaHoy<=hi);
+      const wtr=document.createElement('tr');
+      wtr.className='week-row'+(abierta?' abierta':'');
+      wtr.dataset.week=weekNum;wtr.dataset.lo=lo;wtr.dataset.hi=hi;
+      wtr.onclick=()=>toggleSemana(wtr);
+      let wcells=`<td><span class="wk-flecha">${abierta?'▾':'▸'}</span>Semana ${weekNum}`
+        +`<span class="wk-rango">${lo===hi?lo:lo+' al '+hi} ${mesCorto}</span></td>`;
+      ING_COLS.forEach(c=>{wcells+=`<td class="tv ${c.cls}"></td>`;});
+      wtr.innerHTML=wcells;body.appendChild(wtr);
     }
     if(!m.days[d])m.days[d]={};
     const day=m.days[d];
-    const dateStr=`${pad(d)}-${pad(cm+1)}-${cy}`;
     const tr=document.createElement('tr');
-    let cells=`<td><span class="date-badge">${dateStr}</span></td>`;
+    tr.className='dia'+(abierta?'':' oculta')+(d===diaHoy?' hoy':'');
+    tr.dataset.week=weekNum;
+    let cells=`<td><span class="date-badge">${DIAS_CORTOS[dow]} ${d}</span>${d===diaHoy?'<span class="pill-hoy">Hoy</span>':''}</td>`;
     ING_COLS.forEach(c=>{
+      const v=day[c.k];
       cells+=`<td class="input-cell"><input class="ci" type="text" inputmode="decimal"
-        value="${day[c.k]||''}" placeholder="0.00"
+        value="${v===''||v==null?'':n(v).toFixed(2)}" placeholder="0.00"
         data-day="${d}" data-col="${c.k}"
         onfocus="onCellFocus(this)" onblur="onCellBlur(this)"></td>`;
     });
     tr.innerHTML=cells;body.appendChild(tr);
-    ING_COLS.forEach(c=>{wk[c.k]+=n(day[c.k]);grand[c.k]+=n(day[c.k]);});
-    if(dow===6||d===days)addWeekRow();
   }
 
   const gtr=document.createElement('tr');gtr.className='grand-row';
   let gcells=`<td>🏆 TOTAL MES</td>`;
-  ING_COLS.forEach(c=>{gcells+=`<td class="tv ${c.cls}">${fmt(grand[c.k])}</td>`;});
+  ING_COLS.forEach(c=>{gcells+=`<td class="tv ${c.cls}"></td>`;});
   gtr.innerHTML=gcells;body.appendChild(gtr);
+  rebuildIngTotals();
+}
+
+function toggleSemana(wtr){
+  const w=+wtr.dataset.week, abrir=!wtr.classList.contains('abierta');
+  const clave=cy+'-'+cm;
+  (_semanasAbiertas[clave]=_semanasAbiertas[clave]||{})[w]=abrir;
+  wtr.classList.toggle('abierta',abrir);
+  wtr.querySelector('.wk-flecha').textContent=abrir?'▾':'▸';
+  document.querySelectorAll(`#tbodyIng tr.dia[data-week="${w}"]`).forEach(r=>r.classList.toggle('oculta',!abrir));
 }
 
 /* ── IMPROVED INPUT HANDLING ── */
@@ -1194,22 +1051,20 @@ function updateIng(el){
   clearTimeout(_t);_t=setTimeout(()=>{renderSummary();rebuildIngTotals();},350);
 }
 
+// Totales de cada barra de semana y del mes (sin redibujar la tabla)
 function rebuildIngTotals(){
-  const m=md();const days=daysInMonth(parseInt(cy),cm);
-  const rows=[...document.getElementById('tbodyIng').rows];
-  let grand={},wk={},weekNum=0,dayIdx=0;
-  ING_COLS.forEach(c=>{grand[c.k]=0;wk[c.k]=0;});
-  rows.forEach(row=>{
-    if(row.classList.contains('week-label-row')||row.classList.contains('week-col-header')){
-      if(row.classList.contains('week-label-row')){ING_COLS.forEach(c=>wk[c.k]=0);weekNum++;}return;}
-    if(row.classList.contains('week-row')){
-      [...row.cells].slice(1,ING_COLS.length+1).forEach((td,i)=>td.textContent=fmt(wk[ING_COLS[i].k]));
-      ING_COLS.forEach(c=>wk[c.k]=0);return;}
-    if(row.classList.contains('grand-row')){
-      [...row.cells].slice(1,ING_COLS.length+1).forEach((td,i)=>td.textContent=fmt(grand[ING_COLS[i].k]));return;}
-    dayIdx++;const day=m.days[dayIdx]||{};
-    ING_COLS.forEach(c=>{wk[c.k]+=n(day[c.k]);grand[c.k]+=n(day[c.k]);});
+  const m=md();const body=document.getElementById('tbodyIng');
+  const grand={};ING_COLS.forEach(c=>grand[c.k]=0);
+  body.querySelectorAll('tr.week-row').forEach(wtr=>{
+    const wk={};ING_COLS.forEach(c=>wk[c.k]=0);
+    for(let d=+wtr.dataset.lo;d<=+wtr.dataset.hi;d++){
+      const day=m.days[d]||{};
+      ING_COLS.forEach(c=>{const v=n(day[c.k]);wk[c.k]+=v;grand[c.k]+=v;});
+    }
+    ING_COLS.forEach((c,i)=>{wtr.cells[i+1].textContent=fmt(wk[c.k]);});
   });
+  const gtr=body.querySelector('tr.grand-row');
+  if(gtr) ING_COLS.forEach((c,i)=>{gtr.cells[i+1].textContent=fmt(grand[c.k]);});
 }
 
 /* ── Gastos ── */
@@ -1300,239 +1155,6 @@ function delInversion(i){
   });
 }
 
-/* ════ RECARGAS ════ */
-let recMonth=new Date().getMonth();
-
-function calcSaldoGlobal(){
-  let totalRec=0,totalVend=0;
-  Object.values(data.years).forEach(yr=>{
-    (yr.depositos||[]).forEach(d=>totalRec+=n(d.monto));
-    Object.values(yr.months||{}).forEach(mo=>{
-      Object.values(mo.recDays||{}).forEach(day=>totalVend+=n(day.saldoVendido));
-    });
-  });
-  return{totalRec,totalVend,saldo:totalRec-totalVend};
-}
-function getSaldoAntesDeDia(targetDay){
-  let totalRec=0,totalVendBefore=0;
-  Object.values(data.years).forEach(yr=>{(yr.depositos||[]).forEach(d=>totalRec+=n(d.monto));});
-  Object.entries(data.years).forEach(([yr,ydata])=>{
-    const yrInt=parseInt(yr),curYrInt=parseInt(cy);
-    Object.entries(ydata.months||{}).forEach(([mo,mdata])=>{
-      const moInt=parseInt(mo);
-      const strictlyBefore=yrInt<curYrInt||(yrInt===curYrInt&&moInt<recMonth);
-      if(strictlyBefore){Object.values(mdata.recDays||{}).forEach(day=>totalVendBefore+=n(day.saldoVendido));}
-      if(yrInt===curYrInt&&moInt===recMonth){
-        for(let d=1;d<targetDay;d++){totalVendBefore+=n(((mdata.recDays||{})[d]||{}).saldoVendido);}
-      }
-    });
-  });
-  return totalRec-totalVendBefore;
-}
-function calcMesStats(){
-  const yearData=data.years[cy];
-  const rmo=(yearData&&yearData.months&&yearData.months[recMonth])||{};
-  const days=daysInMonth(parseInt(cy),recMonth);
-  let vendido=0;
-  for(let d=1;d<=days;d++) vendido+=n(((rmo.recDays||{})[d]||{}).saldoVendido);
-  let recargado=0;
-  (data.years[cy].depositos||[]).forEach(dep=>{
-    if(!dep.fecha) return;
-    const depMonth=parseInt(dep.fecha.split('-')[1])-1;
-    if(depMonth===recMonth) recargado+=n(dep.monto);
-  });
-  const saldoFinal=getSaldoAntesDeDia(days+1);
-  return{vendido,recargado,saldoFinal};
-}
-function buildDepositoHistorial(){
-  const all=[];
-  Object.entries(data.years).forEach(([yr,ydata])=>{
-    (ydata.depositos||[]).forEach((dep,origIdx)=>{all.push({...dep,yr,localIdx:origIdx});});
-  });
-  all.sort((a,b)=>(a.fecha||'').localeCompare(b.fecha||''));
-  return all;
-}
-
-function guardarDeposito(){
-  const fecha=document.getElementById('recFechaDeposito').value;
-  const monto=document.getElementById('recMontoDeposito').value;
-  const nota=document.getElementById('recNotaDeposito').value.trim();
-  if(!monto||n(monto)<=0){showToast('Ingresa un monto válido','⚠️');return;}
-  if(!data.years[cy].depositos) data.years[cy].depositos=[];
-  const depMontoSafe=Math.min(Math.abs(safeNum(monto)),9999999);
-  data.years[cy].depositos.push({fecha:fecha.slice(0,10),monto:depMontoSafe,nota:nota.slice(0,300)});
-  document.getElementById('recMontoDeposito').value='';
-  document.getElementById('recNotaDeposito').value='';
-  save();renderRecargas();showToast('Saldo agregado','💳');
-}
-function delDeposito(yr,localIdx){
-  friendlyConfirm('¿Eliminar recarga?','Se borrará esta recarga del historial.',function(){
-    if(!data.years[yr]||!data.years[yr].depositos)return;
-    data.years[yr].depositos.splice(localIdx,1);
-    save();renderRecargas();showToast('Recarga eliminada','🗑️');
-  });
-}
-function editDeposito(yr,localIdx){
-  if(!data.years[yr]||!data.years[yr].depositos)return;
-  const dep=data.years[yr].depositos[localIdx];if(!dep)return;
-  document.getElementById('edFecha').value=dep.fecha||'';
-  document.getElementById('edMonto').value=dep.monto||'';
-  document.getElementById('edNota').value=dep.nota||'';
-  document.getElementById('edYr').value=yr;
-  document.getElementById('edLocalIdx').value=localIdx;
-  openM('mdEditDep');
-}
-function confirmEditDeposito(){
-  const yr=document.getElementById('edYr').value;
-  const localIdx=parseInt(document.getElementById('edLocalIdx').value);
-  const fecha=document.getElementById('edFecha').value;
-  const monto=document.getElementById('edMonto').value;
-  const nota=document.getElementById('edNota').value.trim();
-  if(!monto||n(monto)<=0){showToast('Ingresa un monto válido','⚠️');return;}
-  if(!data.years[yr]||!data.years[yr].depositos)return;
-  const montoSafe=Math.min(Math.abs(safeNum(monto)),9999999);
-  if(montoSafe<=0){showToast('Monto inválido','⚠️');return;}
-  data.years[yr].depositos[localIdx]={fecha:fecha.slice(0,10),monto:montoSafe,nota:nota.slice(0,300)};
-  save();renderRecargas();closeM('mdEditDep');showToast('Recarga actualizada','✏️');
-}
-
-function updateRec(el){
-  const d=parseInt(el.dataset.day);const k=el.dataset.col;
-  if(!['saldoVendido','nota'].includes(k)) return;
-  if(isNaN(d)||d<1||d>31) return;
-  const yearData=data.years[cy];
-  if(!yearData.months[recMonth]) yearData.months[recMonth]={days:{},gastos:[],inversiones:[],recDays:{}};
-  const rmo=yearData.months[recMonth];
-  if(!rmo.recDays) rmo.recDays={};
-  if(!rmo.recDays[d]) rmo.recDays[d]={};
-  if(k==='saldoVendido'){
-    const v=leerMonto(el.value);
-    rmo.recDays[d][k]=isNaN(v)?'':parseFloat(v.toFixed(2)).toString();
-    if(!isNaN(v)) el.value=v.toFixed(2);
-  } else {
-    rmo.recDays[d][k]=el.value.slice(0,300);
-  }
-  save();updateNextDaySaldo(d+1);updateRecStats();updateGlobalSaldo();
-}
-function updateNextDaySaldo(day){
-  const span=document.querySelector(`.rec-saldo-inicial[data-day="${day}"]`);
-  if(!span) return;
-  const s=getSaldoAntesDeDia(day);
-  const rmo=(data.years[cy].months[recMonth])||{};
-  const prevDay=(rmo.recDays||{})[day-1]||{};
-  const hasPrevData=n(prevDay.saldoVendido)>0||n(prevDay.saldoInicial)>0;
-  if(hasPrevData||day===1){span.textContent=fmt(s);span.style.display='block';}
-}
-function updateRecStats(){
-  const stats=calcMesStats();
-  document.getElementById('recMesRecargado').textContent=fmt(stats.recargado);
-  document.getElementById('recMesVendido').textContent=fmt(stats.vendido);
-  const sEl=document.getElementById('recMesSaldo');
-  sEl.textContent=fmt(stats.saldoFinal);
-  sEl.className='sum-val '+(stats.saldoFinal>=0?'pos':'neg');
-  document.getElementById('recTotal').innerHTML=`
-    <td>📊 TOTAL ${MONTHS[recMonth].toUpperCase()}</td><td></td>
-    <td class="tv g">${fmt(stats.vendido)}</td><td></td>`;
-}
-function updateGlobalSaldo(){
-  const g=calcSaldoGlobal();
-  const el=document.getElementById('recSaldoGlobal');
-  el.textContent=fmt(g.saldo);
-  el.style.color=g.saldo>=0?'#B5EAD7':'#FFB3C6';
-}
-function renderRecMonthTabs(){
-  const bar=document.getElementById('recMonthBar');bar.innerHTML='';
-  MONTHS.forEach((m,i)=>{
-    const b=document.createElement('button');
-    b.className='rec-month-tab'+(i===recMonth?' active':'');
-    b.textContent=m;
-    b.onclick=()=>{recMonth=i;
-      bar.querySelectorAll('.rec-month-tab').forEach((btn,j)=>{btn.classList.toggle('active',j===i);});
-      renderRecTable();updateRecStats();};
-    bar.appendChild(b);
-  });
-}
-function renderDepositoHistorial(){
-  const all=buildDepositoHistorial();
-  const bd=document.getElementById('tbodyDepositos');bd.innerHTML='';
-  if(!all.length){
-    bd.innerHTML='<tr><td colspan="4"><div class="empty-state" style="padding:14px;"><div class="emo">💳</div>Sin recargas registradas<p>Agrega tu primera recarga arriba</p></div></td></tr>';
-    return;
-  }
-  all.forEach(function(dep){
-    const yr=dep.yr;const li=dep.localIdx;
-    const tr=document.createElement('tr');
-    const tdFecha=document.createElement('td');
-    const badge=document.createElement('span');badge.className='date-badge';
-    badge.textContent=dep.fecha||'—';tdFecha.appendChild(badge);tr.appendChild(tdFecha);
-    const tdMonto=document.createElement('td');tdMonto.className='tv g';
-    tdMonto.textContent='+'+fmt(n(dep.monto));tr.appendChild(tdMonto);
-    const tdNota=document.createElement('td');
-    tdNota.style.cssText='text-align:left;color:var(--text-soft);font-size:.8rem';
-    tdNota.textContent=dep.nota||'';tr.appendChild(tdNota);
-    const tdAcc=document.createElement('td');
-    tdAcc.style.cssText='text-align:center;white-space:nowrap;';
-    const btnEdit=document.createElement('button');btnEdit.className='btn btn-lila btn-sm';
-    btnEdit.style.cssText='margin-right:4px;';btnEdit.textContent='✏️';
-    btnEdit.addEventListener('click',function(){editDeposito(yr,li);});
-    const btnDel=document.createElement('button');btnDel.className='btn btn-danger btn-sm';
-    btnDel.textContent='🗑️';
-    btnDel.addEventListener('click',function(){delDeposito(yr,li);});
-    tdAcc.appendChild(btnEdit);tdAcc.appendChild(btnDel);tr.appendChild(tdAcc);
-    bd.appendChild(tr);
-  });
-}
-
-function renderRecTable(){
-  if(!/^[0-9]{4}$/.test(cy)) return;
-  const yearData=data.years[cy];
-  if(!yearData.months[recMonth]) yearData.months[recMonth]={days:{},gastos:[],inversiones:[],recDays:{}};
-  const rmo=yearData.months[recMonth];
-  if(!rmo.recDays) rmo.recDays={};
-  const days=daysInMonth(parseInt(cy),recMonth);
-  const body=document.getElementById('tbodyRec');body.innerHTML='';
-
-  for(let d=1;d<=days;d++){
-    if(!rmo.recDays[d]) rmo.recDays[d]={};
-    const day=rmo.recDays[d];
-    const prevDay=(rmo.recDays[d-1])||{};
-    const showSaldo=d===1||n(prevDay.saldoVendido)>0;
-    const autoSaldo=showSaldo?getSaldoAntesDeDia(d):null;
-    const dateStr=`${pad(d)}-${pad(recMonth+1)}-${cy}`;
-    const tr=document.createElement('tr');
-    tr.innerHTML=`
-      <td><span class="date-badge">${dateStr}</span></td>
-      <td>
-        <span class="rec-saldo-inicial tv b" data-day="${d}"
-          style="display:${showSaldo?'block':'none'};padding:8px 12px;background:var(--cielo-l);
-          border-radius:8px;text-align:right;font-size:.88rem;">
-          ${showSaldo?fmt(autoSaldo):''}
-        </span>
-        ${!showSaldo?'<span style="color:#ccc;font-size:.78rem;padding-left:8px;">—</span>':''}
-      </td>
-      <td class="input-cell"><input class="ci" type="text" inputmode="decimal"
-        value="${safeNum(day.saldoVendido)||''}" placeholder="0.00"
-        data-day="${d}" data-col="saldoVendido"
-        onfocus="onCellFocus(this)" onblur="this.closest('tr').classList.remove('editing');updateRec(this)"></td>
-      <td><input class="ci ci-note" type="text"
-        value="${esc(day.nota)}" placeholder="Nota…"
-        data-day="${d}" data-col="nota"
-        onfocus="onCellFocus(this)" onblur="this.closest('tr').classList.remove('editing');updateRec(this)"></td>`;
-    body.appendChild(tr);
-  }
-  updateRecStats();
-}
-
-function renderRecargas(){
-  if(!data.years[cy].depositos) data.years[cy].depositos=[];
-  Object.values(data.years[cy].months||{}).forEach(mo=>{
-    if(mo.depositos&&mo.depositos.length){
-      mo.depositos.forEach(d=>data.years[cy].depositos.push(d));mo.depositos=[];
-    }
-  });
-  renderRecMonthTabs();renderDepositoHistorial();renderRecTable();updateGlobalSaldo();
-}
-
 /* ════ UI HELPERS ════ */
 document.querySelectorAll('.modal-ov').forEach(ov=>{
   ov.addEventListener('click',e=>{if(e.target===ov)ov.classList.remove('open');});
@@ -1577,7 +1199,7 @@ document.addEventListener('keydown',function(e){
         const tr=td.closest('tr');
         const idx=[...tr.cells].indexOf(td);
         let nextTr=tr.nextElementSibling;
-        while(nextTr&&(nextTr.classList.contains('week-label-row')||nextTr.classList.contains('week-col-header')||nextTr.classList.contains('week-row'))){
+        while(nextTr&&(nextTr.classList.contains('week-row')||nextTr.classList.contains('oculta'))){
           nextTr=nextTr.nextElementSibling;
         }
         if(nextTr){
@@ -1596,7 +1218,7 @@ document.addEventListener('keydown',function(e){
     const el=document.activeElement;
     if(el&&el.classList.contains('ci')){
       e.preventDefault();
-      const allInputs=[...document.querySelectorAll('.page-content.active .ci')];
+      const allInputs=[...document.querySelectorAll('.page-content.active .ci')].filter(i=>i.offsetParent!==null);
       const idx=allInputs.indexOf(el);
       if(idx>=0){
         const next=e.shiftKey?idx-1:idx+1;
