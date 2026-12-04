@@ -704,6 +704,14 @@ function safeNum(v,min=0,max=Infinity){
   if(!isFinite(f)||isNaN(f)) return 0;
   return Math.min(Math.max(f,min),max);
 }
+// Cantidad escrita a mano: la coma separa miles (1,500) y el punto, centavos (1,500.50).
+// Una sola coma con 1 o 2 dígitos al final cuenta como centavos (22,50).
+function leerMonto(txt){
+  let s=String(txt??'').replace(/[^0-9.,]/g,'');
+  if(!s.includes('.')&&/^\d*,\d{1,2}$/.test(s)) s=s.replace(',','.');
+  else s=s.replace(/,/g,'');
+  return parseFloat(s);
+}
 const MONTHS=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 
 // Ingresos columns - REMOVED cajaInicial
@@ -1102,7 +1110,7 @@ function renderSummary(){
     </div>`).join('');
 }
 
-/* ── Ingresos table (no cajaInicial, improved inputs) ── */
+/* ── Tabla de Ingresos: semanas de domingo a sábado ── */
 function renderIngresos(){
   if(!/^[0-9]{4}$/.test(cy)) return;
   const m=md();const days=daysInMonth(parseInt(cy),cm);
@@ -1120,10 +1128,12 @@ function renderIngresos(){
   };
 
   for(let d=1;d<=days;d++){
-    if((d-1)%7===0){weekNum++;
-      const lo=d,hi=Math.min(d+6,days);
+    const dow=new Date(parseInt(cy),cm,d).getDay(); // 0 = domingo … 6 = sábado
+    if(d===1||dow===0){weekNum++;
+      const lo=d,hi=Math.min(d+6-dow,days);
+      const rango=lo===hi?`Día ${lo}`:`Días ${lo} al ${hi}`;
       const ltr=document.createElement('tr');ltr.className='week-label-row';
-      ltr.innerHTML=`<td colspan="${ING_COLS.length+1}">📅 Semana ${weekNum} · Días ${lo} al ${hi}</td>`;
+      ltr.innerHTML=`<td colspan="${ING_COLS.length+1}">📅 Semana ${weekNum} · ${rango}</td>`;
       body.appendChild(ltr);
       const htr=document.createElement('tr');htr.className='week-col-header';
       let hcells='<th>📅 Fecha</th>';
@@ -1144,7 +1154,7 @@ function renderIngresos(){
     });
     tr.innerHTML=cells;body.appendChild(tr);
     ING_COLS.forEach(c=>{wk[c.k]+=n(day[c.k]);grand[c.k]+=n(day[c.k]);});
-    if(d%7===0||d===days)addWeekRow();
+    if(dow===6||d===days)addWeekRow();
   }
 
   const gtr=document.createElement('tr');gtr.className='grand-row';
@@ -1176,9 +1186,7 @@ function updateIng(el){
   if(!ALLOWED_ING.includes(k)) return;
   if(isNaN(d)||d<1||d>31) return;
   if(!m.days[d])m.days[d]={};
-  // Parse the value - allow comma as decimal separator
-  let raw=el.value.replace(/,/g,'.').replace(/[^0-9.]/g,'');
-  const v=parseFloat(raw);
+  const v=leerMonto(el.value);
   m.days[d][k]=isNaN(v)?'':parseFloat(v.toFixed(2)).toString();
   // Update display value
   if(!isNaN(v)) el.value=v.toFixed(2);
@@ -1398,8 +1406,7 @@ function updateRec(el){
   if(!rmo.recDays) rmo.recDays={};
   if(!rmo.recDays[d]) rmo.recDays[d]={};
   if(k==='saldoVendido'){
-    let raw=el.value.replace(/,/g,'.').replace(/[^0-9.]/g,'');
-    const v=parseFloat(raw);
+    const v=leerMonto(el.value);
     rmo.recDays[d][k]=isNaN(v)?'':parseFloat(v.toFixed(2)).toString();
     if(!isNaN(v)) el.value=v.toFixed(2);
   } else {
